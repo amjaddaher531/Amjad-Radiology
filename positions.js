@@ -64,27 +64,27 @@ async function showExam(ex){cur=ex;clearEq();document.getElementById('pick').cla
  state={q,pos,crW,tableTop,erect,sk:sk.clone().translate(pos),from};patient.quaternion.copy(from.q);patient.position.copy(from.p);
  anim={t0:performance.now(),dur:1100,from,to:{q,p:pos},done:false,ex};
 }
-function fly(crW,ex,q,erect){let dirB=beamDirBody(ex.beam);const dirW=dirB.clone().applyQuaternion(q);
+function fly(crW,ex,q,erect){let dirB=beamDirBody(ex.beam,ex.tilt);const dirW=dirB.clone().applyQuaternion(q);
  let s=V(0,0,0).crossVectors(dirW,V(0,1,0));if(s.length()<.2)s=V(1,0,0);s.normalize();const dist=ex.type=='ct'?2.3:(ex.pose=='erect'?3.2:2.5);
  camAnim={t0:performance.now(),from:cam.position.clone(),ft:ctl.target.clone(),to:crW.clone().add(s.multiplyScalar(dist)).add(V(0,dist*.28,0)),tt:crW.clone()}}
 let camAnim=null;
-function beamDirBody(b){const l=V(sL,0,0);if(b=='AP')return V(0,0,-1);if(b=='PA')return V(0,0,1);if(b=='R-L')return l;return l.clone().negate()}
+function beamDirBody(b,tilt){const l=V(sL,0,0);let v=b=='AP'?V(0,0,-1):b=='PA'?V(0,0,1):b=='R-L'?l:l.clone().negate();if(tilt){const a=tilt*Math.PI/180;v=v.multiplyScalar(Math.cos(a)).add(V(0,Math.sin(a),0)).normalize()}return v}
 function build(ex){clearEq();eq=new THREE.Group();world.add(eq);const q=state.q,pos=state.pos,crW=state.crW;
- const dirW=beamDirBody(ex.beam).applyQuaternion(q).normalize();const headW=V(0,1,0).applyQuaternion(q);
+ const dirW=beamDirBody(ex.beam,ex.tilt).applyQuaternion(q).normalize();const headW=V(0,1,0).applyQuaternion(q);
  table0(ex);
  if(ex.type=='ct'){buildCT(ex,q,pos,crW,headW);return}
  // entry/exit
  const rc=new THREE.Raycaster(crW.clone().sub(dirW.clone().multiplyScalar(2)),dirW,0,5);
  const hits=rc.intersectObjects(meshes.filter(m=>m.userData.layer=='skin'&&!m.userData.skip&&m.visible),false);let entry,exit,approx=false;
- if(hits.length>=2){entry=hits[0].point.clone();exit=hits[hits.length-1].point.clone()}else{entry=crW.clone().sub(dirW.clone().multiplyScalar(.12));exit=crW.clone().add(dirW.clone().multiplyScalar(.12));approx=true}
- const D=exit.clone().add(dirW.clone().multiplyScalar(state.erect?.03:.065)),T=D.clone().sub(dirW.clone().multiplyScalar(ex.sid));
+ if(hits.length>=2){entry=hits[0].point.clone();exit=hits[hits.length-1].point.clone()}else{const bh=rc.intersectObjects(bodyMeshes().filter(m=>m.visible),false);if(bh.length>=2){entry=bh[0].point.clone().sub(dirW.clone().multiplyScalar(.04));exit=bh[bh.length-1].point.clone().add(dirW.clone().multiplyScalar(.04))}else{entry=crW.clone().sub(dirW.clone().multiplyScalar(.12));exit=crW.clone().add(dirW.clone().multiplyScalar(.12))}approx=true}
+ const horiz=Math.abs(dirW.y)<.5;const D=exit.clone().add(dirW.clone().multiplyScalar(horiz?.03:.065)),T=D.clone().sub(dirW.clone().multiplyScalar(ex.sid));
  state.entry=entry;state.exit=exit;state.D=D;state.T=T;state.approx=approx;
- {const mid=T.clone().lerp(D,.5);let s2=V(0,0,0).crossVectors(dirW,V(0,1,0));if(s2.length()<.2)s2=V(1,0,0);s2.normalize();const dist=Math.max(2,(ex.sid+.3)*1.85);camAnim={t0:performance.now(),from:cam.position.clone(),ft:ctl.target.clone(),to:mid.clone().add(s2.multiplyScalar(dist)).add(V(0,dist*.2,0)),tt:mid.clone()}}
+ {const mid=T.clone().lerp(D,.5);let s2=V(0,0,0).crossVectors(dirW,headW);if(s2.length()<.2)s2=V(1,0,0);s2.normalize();let cd;if(Math.abs(s2.y)>.7){if(s2.y<0)s2.negate();cd=s2.clone().add(dirW.clone().multiplyScalar(-.35)).add(headW.clone().multiplyScalar(.5)).normalize()}else{cd=s2.clone().add(V(0,.2,0)).normalize()}const dist=Math.max(2,(ex.sid+.3)*1.85);camAnim={t0:performance.now(),from:cam.position.clone(),ft:ctl.target.clone(),to:mid.clone().add(cd.multiplyScalar(dist)),tt:mid.clone()}}
  let up=headW.clone().sub(dirW.clone().multiplyScalar(headW.dot(dirW)));if(up.length()<.1)up=V(1,0,0);up.normalize();const right=V(0,0,0).crossVectors(up,dirW).normalize();
  const [dw,dh,or]=ex.det;const w=or=='portrait'?dw:dh,h=or=='portrait'?dh:dw;
  // detector
  const dm=track(new THREE.MeshStandardMaterial({color:0x4c8dff,emissive:0x1c4bb5,emissiveIntensity:.6,roughness:.4,metalness:.2}),.95);const det=new THREE.Mesh(new THREE.BoxGeometry(w,h,.014),dm);det.position.copy(D);det.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right,up,dirW));eq.add(det);
- if(state.erect){const st=new THREE.Mesh(new THREE.BoxGeometry(w+.1,1.5,.05),track(new THREE.MeshStandardMaterial({color:0x1b3a73,roughness:.6}),.5));st.position.copy(D.clone().add(dirW.clone().multiplyScalar(.04)));st.position.y=.75+.0;st.quaternion.copy(det.quaternion);eq.add(st)}
+ if(horiz){const st=new THREE.Mesh(new THREE.BoxGeometry(w+.1,1.5,.05),track(new THREE.MeshStandardMaterial({color:0x1b3a73,roughness:.6}),.5));st.position.copy(D.clone().add(dirW.clone().multiplyScalar(.04)));st.position.y=.75+.0;st.quaternion.copy(det.quaternion);eq.add(st)}
  // tube
  const tg=new THREE.Group();tg.position.copy(T);tg.quaternion.setFromUnitVectors(V(0,-1,0),dirW);
  const tm=track(new THREE.MeshStandardMaterial({color:0x3a4f7a,roughness:.35,metalness:.55}),1);
@@ -138,7 +138,11 @@ function onPick(o){const en=eng(o.userData.nm),la=NAMES[o.userData.nm]?NAMES[o.u
  h+=hits.length?hits.map(x=>'<button data-id="'+x.id+'">'+bi(x.name)+'</button>').join(''):'<span>'+bi(['لا توجد فحوصات مضافة لهذه البنية بعد.','No exams added for this structure yet.'])+'</span>';
  box.innerHTML=h+'</div>';box.classList.add('on');box.querySelectorAll('button').forEach(b=>b.onclick=()=>chooseExam(b.dataset.id))}
 // UI
-function renderList(){const L=document.getElementById('exams');L.innerHTML=EXAMS.map(x=>'<button class="ex'+(cur&&cur.id==x.id?' on':'')+'" data-id="'+x.id+'"><small>'+(x.mod=='ct'?'CT':'X-ray')+'</small>'+bi(x.name)+'</button>').join('');L.querySelectorAll('button').forEach(b=>b.onclick=()=>chooseExam(b.dataset.id))}
+let rf=null;
+function renderList(){const R2=[];EXAMS.forEach(x=>{if(!R2.some(r=>r[0]==x.region[0]))R2.push(x.region)});
+ const C=document.getElementById('rchips');C.innerHTML='<button data-r="" class="'+(rf?'':'on')+'">'+b('الكل','All')+'</button>'+R2.map(r=>'<button data-r="'+r[0]+'" class="'+(rf==r[0]?'on':'')+'">'+b(r[0],r[1])+'</button>').join('');
+ C.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{rf=bt.dataset.r||null;renderList()});
+ const L=document.getElementById('exams');L.innerHTML=EXAMS.filter(x=>!rf||x.region[0]==rf).map(x=>'<button class="ex'+(cur&&cur.id==x.id?' on':'')+'" data-id="'+x.id+'"><small>'+(x.mod=='ct'?'CT':'X-ray')+' · '+bi(x.region)+'</small>'+bi(x.name)+'</button>').join('');L.querySelectorAll('button').forEach(bt=>bt.onclick=()=>chooseExam(bt.dataset.id))}
 const BM={AP:['من الأمام إلى الخلف (AP)','Anterior to posterior (AP)'],PA:['من الخلف إلى الأمام (PA)','Posterior to anterior (PA)'],'R-L':['من اليمين إلى اليسار (جانبي)','Right to left (lateral)'],'L-R':['من اليسار إلى اليمين (جانبي)','Left to right (lateral)']};
 const PS={erect:['واقف','Erect'],supine:['مستلقٍ على الظهر','Supine'],prone:['مستلقٍ على البطن','Prone'],'lat-L':['على الجانب الأيسر','Left lateral decubitus'],'lat-R':['على الجانب الأيمن','Right lateral decubitus']};
 function sec(t,body){return '<div class="sec"><h5>'+b(t[0],t[1])+'</h5>'+body+'</div>'}

@@ -40,7 +40,7 @@ details.ref{margin-top:26px;border:1px solid var(--line);border-radius:14px;padd
 <p class="lead"><span data-l="ar">اختر فحصاً (أو اضغط على عضو من الجسم) فيتحرك الجسم لوضعيته، ويظهر الأنبوب والشعاع ونقطتا الدخول والخروج والكاسيت.</span><span data-l="en">Pick an exam (or tap an organ on the body) and the body moves into position, showing the tube, beam, entry and exit points and the detector.</span></p>
 <div class="pgrid">
 <div class="stage" id="stage"><canvas id="cv"></canvas><div id="lbs"></div><button id="lock" type="button"></button><button id="reset"><span data-l="ar">إعادة ضبط</span><span data-l="en">Reset</span></button><div id="pick"></div><div id="load"></div><div id="hint"><span data-l="ar">اسحب للتدوير · قرّص للتكبير</span><span data-l="en">Drag to rotate · pinch to zoom</span></div></div>
-<div class="side"><h3><span data-l="ar">الفحوصات</span><span data-l="en">Exams</span></h3><div id="exams"></div><div id="detail"></div></div>
+<div class="side"><h3><span data-l="ar">الفحوصات</span><span data-l="en">Exams</span></h3><div class="chips" id="rchips" style="margin-bottom:12px"></div><div id="exams"></div><div id="detail"></div></div>
 </div>
 <p class="note"><span data-l="ar">للأغراض التعليمية فقط. الأرقام والزوايا مسودة قيد المراجعة. الأنبوب والكاسيت رسوم توضيحية مبسطة.</span><span data-l="en">For educational use only. Values and angles are drafts under review. Tube and detector are simplified illustrations.</span></p>
 <p class="note credits"><span data-l="ar">النموذج ثلاثي الأبعاد: <a href="https://github.com/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (مبني على BodyParts3D)، بترخيص <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. تم تحويله وتبسيطه للعرض على الويب.</span><span data-l="en">3D model: <a href="https://github.com/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (based on BodyParts3D), licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Converted and simplified for the web.</span></p>
@@ -86,6 +86,6 @@ document.getElementById('pc').onclick=function(e){var m=e.target.closest('button
 drawM();
 
 </script>
-<script type="module" src="positions.js?v=3"></script>
+<script type="module" src="positions.js?v=4"></script>
 </body>
 </html>
