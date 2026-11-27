@@ -2165,7 +2165,8 @@
           "إصبع AP",
           "AP toe"
          ],
-         "id": "ap-toe"
+         "id": "ap-toe",
+         "ex": "toe-ap"
         },
         {
          "p": 1,
@@ -2173,7 +2174,8 @@
           "إصبع مائل",
           "Oblique toe"
          ],
-         "id": "oblique-toe"
+         "id": "oblique-toe",
+         "ex": "toe-oblique"
         },
         {
          "p": 1,
@@ -2181,7 +2183,8 @@
           "إصبع جانبي",
           "Lateral toe"
          ],
-         "id": "lateral-toe"
+         "id": "lateral-toe",
+         "ex": "toe-lat"
         },
         {
          "p": 1,
@@ -2193,7 +2196,8 @@
           "العظام السمسمانية",
           "Sesamoid bones"
          ],
-         "id": "sesamoids-tangential"
+         "id": "sesamoids-tangential",
+         "ex": "toe-sesamoids"
         }
        ],
        "id": "toes"
@@ -2228,7 +2232,8 @@
           "القدم جانبي (حمل وزن)",
           "Lateral foot (weight-bearing)"
          ],
-         "id": "lateral-foot-weight-bearing"
+         "id": "lateral-foot-weight-bearing",
+         "ex": "foot-lat-wb"
         },
         {
          "p": 1,
@@ -2240,7 +2245,8 @@
           "مفصل ليسفرانك",
           "Lisfranc joint"
          ],
-         "id": "ap-weight-bearing"
+         "id": "ap-weight-bearing",
+         "ex": "foot-ap-wb"
         },
         {
          "p": 1,
@@ -2248,7 +2254,8 @@
           "برودن (تحت الكاحل)",
           "Broden (subtalar)"
          ],
-         "id": "broden-subtalar"
+         "id": "broden-subtalar",
+         "ex": "foot-broden"
         },
         {
          "p": 1,
@@ -2256,7 +2263,8 @@
           "محاذاة القدم الخلفية (سالتزمان)",
           "Hindfoot alignment (Saltzman)"
          ],
-         "id": "hindfoot-alignment-saltzman"
+         "id": "hindfoot-alignment-saltzman",
+         "ex": "foot-saltzman"
         },
         {
          "name": [
@@ -2276,7 +2284,8 @@
               "العقب محوري (هاريس)",
               "Axial calcaneus (Harris)"
              ],
-             "id": "axial-calcaneus-harris"
+             "id": "axial-calcaneus-harris",
+             "ex": "calcaneus-axial"
             },
             {
              "p": 1,
@@ -2284,7 +2293,8 @@
               "العقب جانبي",
               "Lateral calcaneus"
              ],
-             "id": "lateral-calcaneus"
+             "id": "lateral-calcaneus",
+             "ex": "calcaneus-lat"
             }
            ],
            "id": "calcaneus"
@@ -2301,7 +2311,8 @@
               "الكاحل Mortise",
               "Mortise ankle"
              ],
-             "id": "mortise-ankle"
+             "id": "mortise-ankle",
+             "ex": "ankle-mortise"
             },
             {
              "p": 1,
@@ -2313,7 +2324,8 @@
               "عنق الكاحل",
               "Talar neck"
              ],
-             "id": "canale-talar-neck"
+             "id": "canale-talar-neck",
+             "ex": "talus-canale"
             },
             {
              "p": 1,
@@ -2366,7 +2378,8 @@
               "القدم مائل وحشي",
               "Lateral oblique foot"
              ],
-             "id": "lateral-oblique-foot"
+             "id": "lateral-oblique-foot",
+             "ex": "foot-lat-oblique"
             },
             {
              "p": 1,
@@ -2374,7 +2387,8 @@
               "القدم AP",
               "AP foot"
              ],
-             "id": "ap-foot"
+             "id": "ap-foot",
+             "ex": "foot-ap"
             }
            ],
            "id": "cuboid"
@@ -2427,7 +2441,8 @@
               "القدم مائل",
               "Oblique foot"
              ],
-             "id": "oblique-foot"
+             "id": "oblique-foot",
+             "ex": "foot-oblique"
             },
             {
              "p": 1,
@@ -2459,7 +2474,8 @@
           "العقب محوري (هاريس-بيث)",
           "Axial calcaneus (Harris–Beath)"
          ],
-         "id": "axial-calcaneus-harris-beath"
+         "id": "axial-calcaneus-harris-beath",
+         "ex": "calcaneus-axial"
         },
         {
          "p": 1,
@@ -2467,7 +2483,8 @@
           "العقب جانبي",
           "Lateral calcaneus"
          ],
-         "id": "lateral-calcaneus"
+         "id": "lateral-calcaneus",
+         "ex": "calcaneus-lat"
         }
        ],
        "id": "calcaneus"
@@ -2515,7 +2532,8 @@
           "كاحل مائل إنسي",
           "Medial oblique ankle"
          ],
-         "id": "medial-oblique-ankle"
+         "id": "medial-oblique-ankle",
+         "ex": "ankle-med-oblique"
         },
         {
          "p": 1,
@@ -2527,7 +2545,8 @@
           "الأربطة الجانبية",
           "Lateral ligaments"
          ],
-         "id": "stress-talar-tilt-anterior-drawer"
+         "id": "stress-talar-tilt-anterior-drawer",
+         "ex": "ankle-stress"
         },
         {
          "p": 1,
@@ -2535,7 +2554,8 @@
           "كاحل بحمل وزن",
           "Weight-bearing ankle"
          ],
-         "id": "weight-bearing-ankle"
+         "id": "weight-bearing-ankle",
+         "ex": "ankle-wb"
         }
        ],
        "id": "ankle"
@@ -2552,7 +2572,8 @@
           "ساق AP",
           "AP tibia/fibula"
          ],
-         "id": "ap-tibia-fibula"
+         "id": "ap-tibia-fibula",
+         "ex": "tibfib-ap"
         },
         {
          "p": 1,
@@ -2560,7 +2581,8 @@
           "ساق جانبي",
           "Lateral tibia/fibula"
          ],
-         "id": "lateral-tibia-fibula"
+         "id": "lateral-tibia-fibula",
+         "ex": "tibfib-lat"
         }
        ],
        "id": "tibia-fibula"
@@ -2595,7 +2617,8 @@
           "ركبة مائل (إنسي/وحشي)",
           "Oblique knee (medial/lateral)"
          ],
-         "id": "oblique-knee-medial-lateral"
+         "id": "oblique-knee-medial-lateral",
+         "ex": "knee-oblique"
         },
         {
          "p": 1,
@@ -2603,7 +2626,8 @@
           "AP بحمل وزن",
           "Weight-bearing AP"
          ],
-         "id": "weight-bearing-ap"
+         "id": "weight-bearing-ap",
+         "ex": "knee-ap-wb"
         },
         {
          "p": 1,
@@ -2611,7 +2635,8 @@
           "PA بثني وحمل وزن (روزنبرغ)",
           "PA flexion weight-bearing (Rosenberg)"
          ],
-         "id": "pa-flexion-weight-bearing-rosenberg"
+         "id": "pa-flexion-weight-bearing-rosenberg",
+         "ex": "knee-rosenberg"
         },
         {
          "p": 1,
@@ -2623,7 +2648,8 @@
           "الحُزّ بين اللقمتين",
           "Intercondylar notch"
          ],
-         "id": "intercondylar-tunnel-camp-coventry"
+         "id": "intercondylar-tunnel-camp-coventry",
+         "ex": "knee-tunnel-camp"
         },
         {
          "p": 1,
@@ -2631,7 +2657,8 @@
           "النفق (هولمبلاد)",
           "Intercondylar Holmblad"
          ],
-         "id": "intercondylar-holmblad"
+         "id": "intercondylar-holmblad",
+         "ex": "knee-tunnel-holmblad"
         },
         {
          "p": 1,
@@ -2639,7 +2666,8 @@
           "الرضفة مماسي (ميرشانت)",
           "Patella skyline (Merchant)"
          ],
-         "id": "patella-skyline-merchant"
+         "id": "patella-skyline-merchant",
+         "ex": "patella-merchant"
         },
         {
          "p": 1,
@@ -2647,7 +2675,8 @@
           "الرضفة (ستيغاست)",
           "Patella Settegast"
          ],
-         "id": "patella-settegast"
+         "id": "patella-settegast",
+         "ex": "patella-settegast"
         },
         {
          "p": 1,
@@ -2655,7 +2684,8 @@
           "رضفة PA",
           "PA patella"
          ],
-         "id": "pa-patella"
+         "id": "pa-patella",
+         "ex": "patella-pa"
         },
         {
          "p": 1,
@@ -2663,7 +2693,8 @@
           "جانبي بشعاع أفقي (دم ودهن بالمفصل)",
           "Cross-table lateral (lipohaemarthrosis)"
          ],
-         "id": "cross-table-lateral-lipohaemarthrosis"
+         "id": "cross-table-lateral-lipohaemarthrosis",
+         "ex": "knee-cross-table"
         },
         {
          "p": 1,
@@ -2675,7 +2706,8 @@
           "الأربطة الجانبية",
           "Collateral ligaments"
          ],
-         "id": "stress-valgus-varus"
+         "id": "stress-valgus-varus",
+         "ex": "knee-stress"
         }
        ],
        "id": "knee"
@@ -2692,7 +2724,8 @@
           "فخذ AP",
           "AP femur"
          ],
-         "id": "ap-femur"
+         "id": "ap-femur",
+         "ex": "femur-ap"
         },
         {
          "p": 1,
@@ -2700,7 +2733,8 @@
           "فخذ جانبي",
           "Lateral femur"
          ],
-         "id": "lateral-femur"
+         "id": "lateral-femur",
+         "ex": "femur-lat"
         },
         {
          "p": 1,
@@ -2712,7 +2746,8 @@
           "الرضوض",
           "Trauma"
          ],
-         "id": "cross-table-lateral-femur"
+         "id": "cross-table-lateral-femur",
+         "ex": "femur-cross-table"
         }
        ],
        "id": "femur"
@@ -2729,7 +2764,8 @@
           "ورك AP",
           "AP hip"
          ],
-         "id": "ap-hip"
+         "id": "ap-hip",
+         "ex": "hip-ap"
         },
         {
          "p": 1,
@@ -2737,7 +2773,8 @@
           "ضفدع (لوينشتاين/كليفز)",
           "Frog-leg (Lauenstein/Cleaves)"
          ],
-         "id": "frog-leg-lauenstein-cleaves"
+         "id": "frog-leg-lauenstein-cleaves",
+         "ex": "hip-frog"
         },
         {
          "p": 1,
@@ -2749,7 +2786,8 @@
           "الكسور",
           "Fractures"
          ],
-         "id": "cross-table-lateral-danelius-miller"
+         "id": "cross-table-lateral-danelius-miller",
+         "ex": "hip-cross-table"
         },
         {
          "p": 1,
@@ -2757,7 +2795,8 @@
           "جونسون (محوري جانبي معدّل)",
           "Johnson (modified axiolateral)"
          ],
-         "id": "johnson-modified-axiolateral"
+         "id": "johnson-modified-axiolateral",
+         "ex": "hip-johnson"
         },
         {
          "p": 1,
@@ -2765,7 +2804,8 @@
           "دَن (انزلاق عنق الفخذ)",
           "Dunn (SCFE)"
          ],
-         "id": "dunn-scfe"
+         "id": "dunn-scfe",
+         "ex": "hip-dunn"
         },
         {
          "p": 1,
@@ -2777,7 +2817,8 @@
           "تغطية الحُق",
           "Acetabular coverage"
          ],
-         "id": "false-profile-lequesne"
+         "id": "false-profile-lequesne",
+         "ex": "pelvis-false-profile"
         },
         {
          "p": 1,
@@ -2789,7 +2830,8 @@
           "خلل التنسج",
           "Dysplasia"
          ],
-         "id": "von-rosen-newborn"
+         "id": "von-rosen-newborn",
+         "ex": "hip-von-rosen"
         },
         {
          "p": 1,
@@ -2797,7 +2839,8 @@
           "طول الطرف (سكانوغرام)",
           "Leg length (scanogram)"
          ],
-         "id": "leg-length-scanogram"
+         "id": "leg-length-scanogram",
+         "ex": "leg-scanogram"
         },
         {
          "p": 1,
@@ -2805,7 +2848,8 @@
           "محاذاة الطرف السفلي واقفاً",
           "Long-leg standing alignment"
          ],
-         "id": "long-leg-standing-alignment"
+         "id": "long-leg-standing-alignment",
+         "ex": "leg-alignment"
         }
        ],
        "id": "hip"
@@ -2874,7 +2918,8 @@
           "تمدد الشريان الأبهر والجدار الأمامي",
           "Aortic aneurysm and anterior wall"
          ],
-         "id": "cross-table-lateral"
+         "id": "cross-table-lateral",
+         "ex": "abd-cross-table-lat"
         },
         {
          "p": 1,
@@ -2882,7 +2927,8 @@
           "AP/PA منبطح",
           "PA/AP prone"
          ],
-         "id": "pa-ap-prone"
+         "id": "pa-ap-prone",
+         "ex": "abd-prone"
         },
         {
          "p": 1,
@@ -2890,7 +2936,8 @@
           "بطن الأطفال AP مستلقٍ",
           "Paediatric abdomen AP supine"
          ],
-         "id": "paediatric-abdomen-ap-supine"
+         "id": "paediatric-abdomen-ap-supine",
+         "ex": "abd-paed-supine"
         }
        ],
        "id": "plain-abdomen"
@@ -2920,7 +2967,8 @@
           "IVU: صورة الكلية (دقيقة)",
           "IVU: nephrogram (1 min)"
          ],
-         "id": "ivu-nephrogram-1-min"
+         "id": "ivu-nephrogram-1-min",
+         "ex": "ivu-1min"
         },
         {
          "p": 1,
@@ -2928,7 +2976,8 @@
           "IVU: بعد 5 دقائق",
           "IVU: 5-minute film"
          ],
-         "id": "ivu-5-minute-film"
+         "id": "ivu-5-minute-film",
+         "ex": "ivu-5min"
         },
         {
          "p": 1,
@@ -2936,7 +2985,8 @@
           "IVU: بعد 15 دقيقة",
           "IVU: 15-minute film"
          ],
-         "id": "ivu-15-minute-film"
+         "id": "ivu-15-minute-film",
+         "ex": "ivu-15min"
         },
         {
          "p": 1,
@@ -2944,7 +2994,8 @@
           "IVU: مائل (RPO/LPO)",
           "IVU: oblique (RPO/LPO)"
          ],
-         "id": "ivu-oblique-rpo-lpo"
+         "id": "ivu-oblique-rpo-lpo",
+         "ex": "ivu-oblique"
         },
         {
          "p": 1,
@@ -2952,7 +3003,8 @@
           "IVU: منبطح (الحالبان)",
           "IVU: prone (ureters)"
          ],
-         "id": "ivu-prone-ureters"
+         "id": "ivu-prone-ureters",
+         "ex": "ivu-prone"
         },
         {
          "p": 1,
@@ -2960,7 +3012,8 @@
           "IVU: بعد التبول",
           "IVU: post-void film"
          ],
-         "id": "ivu-post-void-film"
+         "id": "ivu-post-void-film",
+         "ex": "ivu-post-void"
         },
         {
          "p": 1,
@@ -2968,7 +3021,8 @@
           "تصوير الحويضة الراجع",
           "Retrograde pyelogram"
          ],
-         "id": "retrograde-pyelogram"
+         "id": "retrograde-pyelogram",
+         "ex": "urinary-rpg"
         },
         {
          "p": 1,
@@ -2976,7 +3030,8 @@
           "تصوير الحويضة الأمامي",
           "Antegrade pyelogram (nephrostogram)"
          ],
-         "id": "antegrade-pyelogram-nephrostogram"
+         "id": "antegrade-pyelogram-nephrostogram",
+         "ex": "urinary-antegrade"
         },
         {
          "p": 1,
@@ -2984,7 +3039,8 @@
           "تصوير المثانة AP/مائل",
           "Cystogram AP/oblique"
          ],
-         "id": "cystogram-ap-oblique"
+         "id": "cystogram-ap-oblique",
+         "ex": "urinary-cystogram"
         },
         {
          "p": 1,
@@ -2992,7 +3048,8 @@
           "تصوير المثانة أثناء التبول",
           "VCUG (micturating) AP/oblique/lateral"
          ],
-         "id": "vcug-micturating-ap-oblique-lateral"
+         "id": "vcug-micturating-ap-oblique-lateral",
+         "ex": "urinary-vcug"
         },
         {
          "p": 1,
@@ -3004,7 +3061,8 @@
           "مائل 35–40°",
           "Oblique 35–40°"
          ],
-         "id": "retrograde-urethrogram-rug"
+         "id": "retrograde-urethrogram-rug",
+         "ex": "urinary-rug"
         }
        ],
        "id": "urinary-system"
@@ -3027,7 +3085,8 @@
             "بلعة الباريوم AP/RAO",
             "Barium swallow AP/RAO"
            ],
-           "id": "barium-swallow-ap-rao"
+           "id": "barium-swallow-ap-rao",
+           "ex": "gi-barium-swallow-rao"
           },
           {
            "p": 1,
@@ -3035,7 +3094,8 @@
             "بلعة الباريوم جانبي",
             "Barium swallow lateral"
            ],
-           "id": "barium-swallow-lateral"
+           "id": "barium-swallow-lateral",
+           "ex": "gi-barium-swallow-lat"
           },
           {
            "p": 1,
@@ -3043,7 +3103,8 @@
             "تصوير البلع بالفلورسكوبي",
             "Videofluoroscopic swallow"
            ],
-           "id": "videofluoroscopic-swallow"
+           "id": "videofluoroscopic-swallow",
+           "ex": "gi-vfss"
           }
          ],
          "id": "oesophagus"
@@ -3060,7 +3121,8 @@
             "الجهاز الهضمي العلوي PA/AP",
             "Upper GI PA/AP"
            ],
-           "id": "upper-gi-pa-ap"
+           "id": "upper-gi-pa-ap",
+           "ex": "gi-upper-pa"
           },
           {
            "p": 1,
@@ -3068,7 +3130,8 @@
             "الجهاز الهضمي العلوي RAO",
             "Upper GI RAO"
            ],
-           "id": "upper-gi-rao"
+           "id": "upper-gi-rao",
+           "ex": "gi-upper-rao"
           },
           {
            "p": 1,
@@ -3076,7 +3139,8 @@
             "الجهاز الهضمي العلوي جانبي أيسر",
             "Upper GI left lateral"
            ],
-           "id": "upper-gi-left-lateral"
+           "id": "upper-gi-left-lateral",
+           "ex": "gi-upper-lat"
           },
           {
            "p": 1,
@@ -3084,7 +3148,8 @@
             "التباين المزدوج",
             "Double contrast"
            ],
-           "id": "double-contrast"
+           "id": "double-contrast",
+           "ex": "gi-upper-double"
           }
          ],
          "id": "stomach-duodenum"
@@ -3101,7 +3166,8 @@
             "متابعة الأمعاء الدقيقة PA",
             "Small bowel follow-through PA"
            ],
-           "id": "small-bowel-follow-through-pa"
+           "id": "small-bowel-follow-through-pa",
+           "ex": "gi-sbft"
           },
           {
            "p": 1,
@@ -3109,7 +3175,8 @@
             "الأمعاء الدقيقة بالحقن",
             "Enteroclysis"
            ],
-           "id": "enteroclysis"
+           "id": "enteroclysis",
+           "ex": "gi-enteroclysis"
           },
           {
            "p": 1,
@@ -3117,7 +3184,8 @@
             "اللفائفي الانتهائي (لقطة موضعية)",
             "Terminal ileum spot"
            ],
-           "id": "terminal-ileum-spot"
+           "id": "terminal-ileum-spot",
+           "ex": "gi-ti-spot"
           }
          ],
          "id": "small-bowel"
@@ -3134,7 +3202,8 @@
             "حقنة الباريوم AP/PA",
             "Barium enema AP/PA"
            ],
-           "id": "barium-enema-ap-pa"
+           "id": "barium-enema-ap-pa",
+           "ex": "gi-enema-ap"
           },
           {
            "p": 1,
@@ -3142,7 +3211,8 @@
             "حقنة الباريوم مائل",
             "Barium enema obliques"
            ],
-           "id": "barium-enema-obliques"
+           "id": "barium-enema-obliques",
+           "ex": "gi-enema-oblique"
           },
           {
            "p": 1,
@@ -3150,7 +3220,8 @@
             "المستقيم جانبي",
             "Lateral rectum"
            ],
-           "id": "lateral-rectum"
+           "id": "lateral-rectum",
+           "ex": "gi-rectum-lat"
           },
           {
            "p": 1,
@@ -3158,7 +3229,8 @@
             "استلقاء جانبي (تباين مزدوج)",
             "Decubitus (double contrast)"
            ],
-           "id": "decubitus-double-contrast"
+           "id": "decubitus-double-contrast",
+           "ex": "gi-enema-decub"
           },
           {
            "p": 1,
@@ -3166,7 +3238,8 @@
             "تصوير التغوط",
             "Defecography"
            ],
-           "id": "defecography"
+           "id": "defecography",
+           "ex": "gi-defecography"
           }
          ],
          "id": "large-bowel"
@@ -3190,7 +3263,8 @@
           "تكلسات وكبر الكبد",
           "Calcifications and liver size"
          ],
-         "id": "plain-abdomen-liver-gallstones"
+         "id": "plain-abdomen-liver-gallstones",
+         "ex": "liver-plain"
         },
         {
          "p": 1,
@@ -3198,7 +3272,8 @@
           "تصوير القناة الصفراوية (أنبوب T)",
           "T-tube cholangiogram"
          ],
-         "id": "t-tube-cholangiogram"
+         "id": "t-tube-cholangiogram",
+         "ex": "biliary-ttube"
         },
         {
          "p": 1,
@@ -3206,7 +3281,8 @@
           "تصوير الصفراوية أثناء الجراحة",
           "Operative cholangiogram"
          ],
-         "id": "operative-cholangiogram"
+         "id": "operative-cholangiogram",
+         "ex": "biliary-operative"
         },
         {
          "p": 1,
@@ -3214,7 +3290,8 @@
           "تصوير القنوات بالمنظار (ERCP)",
           "ERCP"
          ],
-         "id": "ercp"
+         "id": "ercp",
+         "ex": "biliary-ercp"
         },
         {
          "p": 1,
@@ -3222,7 +3299,8 @@
           "تصوير الصفراوية عبر الجلد والكبد",
           "Percutaneous transhepatic cholangiography"
          ],
-         "id": "percutaneous-transhepatic-cholangiograph"
+         "id": "percutaneous-transhepatic-cholangiograph",
+         "ex": "biliary-ptc"
         }
        ],
        "id": "liver-biliary"
@@ -3243,7 +3321,8 @@
           "الأشعة العادية محدودة؛ CT/MRI/US أفضل",
           "Plain film is limited; CT/MRI/US are better"
          ],
-         "id": "plain-abdomen-calcification"
+         "id": "plain-abdomen-calcification",
+         "ex": "pancreas-plain"
         },
         {
          "p": 1,
@@ -3251,7 +3330,8 @@
           "ERCP (القناة البنكرياسية)",
           "ERCP (pancreatic duct)"
          ],
-         "id": "ercp-pancreatic-duct"
+         "id": "ercp-pancreatic-duct",
+         "ex": "pancreas-ercp"
         }
        ],
        "id": "pancreas"
@@ -3268,7 +3348,8 @@
           "تصوير الرحم والبوقين (HSG)",
           "Hysterosalpingography (HSG)"
          ],
-         "id": "hysterosalpingography-hsg"
+         "id": "hysterosalpingography-hsg",
+         "ex": "repro-hsg"
         }
        ],
        "id": "reproductive-tract"
@@ -3307,7 +3388,8 @@
           "حوض ضفدع",
           "Frog-leg pelvis"
          ],
-         "id": "frog-leg-pelvis"
+         "id": "frog-leg-pelvis",
+         "ex": "pelvis-frog"
         },
         {
          "p": 1,
@@ -3315,7 +3397,8 @@
           "المدخل (زاوية ذيلية)",
           "Inlet (caudal tilt)"
          ],
-         "id": "inlet-caudal-tilt"
+         "id": "inlet-caudal-tilt",
+         "ex": "pelvis-inlet"
         },
         {
          "p": 1,
@@ -3323,7 +3406,8 @@
           "المخرج (زاوية رأسية)",
           "Outlet (cephalic tilt)"
          ],
-         "id": "outlet-cephalic-tilt"
+         "id": "outlet-cephalic-tilt",
+         "ex": "pelvis-outlet"
         },
         {
          "p": 1,
@@ -3331,7 +3415,8 @@
           "جوديه (الحرقفة المائل)",
           "Judet iliac oblique"
          ],
-         "id": "judet-iliac-oblique"
+         "id": "judet-iliac-oblique",
+         "ex": "pelvis-judet-iliac"
         },
         {
          "p": 1,
@@ -3339,7 +3424,8 @@
           "جوديه (السدادي المائل)",
           "Judet obturator oblique"
          ],
-         "id": "judet-obturator-oblique"
+         "id": "judet-obturator-oblique",
+         "ex": "pelvis-judet-obturator"
         },
         {
          "p": 1,
@@ -3347,7 +3433,8 @@
           "المقطع الكاذب",
           "False profile"
          ],
-         "id": "false-profile"
+         "id": "false-profile",
+         "ex": "pelvis-false-profile"
         }
        ],
        "id": "pelvic-girdle"
@@ -3364,7 +3451,8 @@
           "AP محوري للعجزيين الحرقفيين",
           "AP axial SI joints (30–35° cephalad)"
          ],
-         "id": "ap-axial-si-joints-30-35-cephalad"
+         "id": "ap-axial-si-joints-30-35-cephalad",
+         "ex": "si-ap-axial"
         },
         {
          "p": 1,
@@ -3372,7 +3460,8 @@
           "RPO/LPO للمفاصل العجزية الحرقفية",
           "RPO/LPO SI joints"
          ],
-         "id": "rpo-lpo-si-joints"
+         "id": "rpo-lpo-si-joints",
+         "ex": "si-oblique"
         }
        ],
        "id": "sacroiliac-joints"
@@ -3389,7 +3478,8 @@
           "AP للارتفاق",
           "AP symphysis"
          ],
-         "id": "ap-symphysis"
+         "id": "ap-symphysis",
+         "ex": "symphysis-ap"
         },
         {
          "p": 1,
@@ -3401,7 +3491,8 @@
           "عدم استقرار الارتفاق",
           "Symphysis instability"
          ],
-         "id": "flamingo-single-leg-stress"
+         "id": "flamingo-single-leg-stress",
+         "ex": "symphysis-flamingo"
         }
        ],
        "id": "pubic-symphysis"
@@ -3418,7 +3509,8 @@
           "العجز AP محوري",
           "AP axial sacrum (15° cephalad)"
          ],
-         "id": "ap-axial-sacrum-15-cephalad"
+         "id": "ap-axial-sacrum-15-cephalad",
+         "ex": "sacrum-ap-axial"
         },
         {
          "p": 1,
@@ -3426,7 +3518,8 @@
           "العصعص AP محوري",
           "AP axial coccyx (10° caudad)"
          ],
-         "id": "ap-axial-coccyx-10-caudad"
+         "id": "ap-axial-coccyx-10-caudad",
+         "ex": "coccyx-ap-axial"
         },
         {
          "p": 1,
@@ -3434,7 +3527,8 @@
           "العجز والعصعص جانبي",
           "Lateral sacrum/coccyx"
          ],
-         "id": "lateral-sacrum-coccyx"
+         "id": "lateral-sacrum-coccyx",
+         "ex": "sacrum-coccyx-lat"
         }
        ],
        "id": "sacrum-coccyx"
@@ -3583,7 +3677,8 @@
           "صدري جانبي",
           "Lateral thoracic"
          ],
-         "id": "lateral-thoracic"
+         "id": "lateral-thoracic",
+         "ex": "thoracic-lat"
         },
         {
          "p": 1,
@@ -3591,7 +3686,8 @@
           "صدري مائل",
           "Oblique thoracic"
          ],
-         "id": "oblique-thoracic"
+         "id": "oblique-thoracic",
+         "ex": "thoracic-oblique"
         },
         {
          "p": 1,
@@ -3599,7 +3695,8 @@
           "جانبي أفقي (رضوض)",
           "Cross-table lateral (trauma)"
          ],
-         "id": "cross-table-lateral-trauma"
+         "id": "cross-table-lateral-trauma",
+         "ex": "thoracic-cross-table"
         },
         {
          "p": 1,
@@ -3607,7 +3704,8 @@
           "ثني/بسط",
           "Flexion/extension"
          ],
-         "id": "flexion-extension"
+         "id": "flexion-extension",
+         "ex": "thoracic-flex-ext"
         }
        ],
        "id": "thoracic"
@@ -3650,7 +3748,8 @@
           "الجزء بين المفصلي",
           "Pars interarticularis"
          ],
-         "id": "oblique-lumbar-scottie-dog"
+         "id": "oblique-lumbar-scottie-dog",
+         "ex": "lumbar-oblique"
         },
         {
          "p": 1,
@@ -3658,7 +3757,8 @@
           "L5-S1 جانبي (لقطة موضعية)",
           "L5–S1 lateral spot"
          ],
-         "id": "l5-s1-lateral-spot"
+         "id": "l5-s1-lateral-spot",
+         "ex": "lumbar-l5s1-lat"
         },
         {
          "p": 1,
@@ -3666,7 +3766,8 @@
           "AP محوري L5-S1",
           "AP axial L5–S1"
          ],
-         "id": "ap-axial-l5-s1"
+         "id": "ap-axial-l5-s1",
+         "ex": "lumbar-l5s1-ap"
         },
         {
          "p": 1,
@@ -3678,7 +3779,8 @@
           "الاستقرار",
           "Stability"
          ],
-         "id": "flexion-extension"
+         "id": "flexion-extension",
+         "ex": "lumbar-flex-ext"
         },
         {
          "p": 1,
@@ -3686,7 +3788,8 @@
           "جانبي أفقي (رضوض)",
           "Cross-table lateral (trauma)"
          ],
-         "id": "cross-table-lateral-trauma"
+         "id": "cross-table-lateral-trauma",
+         "ex": "lumbar-cross-table"
         }
        ],
        "id": "lumbar"
@@ -3703,7 +3806,8 @@
           "العمود كاملاً PA/AP واقف",
           "PA/AP full spine erect"
          ],
-         "id": "pa-ap-full-spine-erect"
+         "id": "pa-ap-full-spine-erect",
+         "ex": "scoliosis-full-pa"
         },
         {
          "p": 1,
@@ -3711,7 +3815,8 @@
           "العمود كاملاً جانبي واقف",
           "Lateral full spine erect"
          ],
-         "id": "lateral-full-spine-erect"
+         "id": "lateral-full-spine-erect",
+         "ex": "scoliosis-full-lat"
         },
         {
          "p": 1,
@@ -3719,7 +3824,8 @@
           "الانحناء الجانبي (فيرغسون)",
           "Side-bending (Ferguson)"
          ],
-         "id": "side-bending-ferguson"
+         "id": "side-bending-ferguson",
+         "ex": "scoliosis-bending"
         },
         {
          "p": 1,
@@ -3727,24 +3833,44 @@
           "عمر العظام (ريسر)",
           "Hand for bone age (Risser)"
          ],
-         "id": "hand-for-bone-age-risser"
+         "id": "hand-for-bone-age-risser",
+         "ex": "scoliosis-bone-age"
         }
        ],
        "id": "scoliosis"
       },
       {
        "name": [
-        "العجز والعصعص (انظر الحوض)",
-        "Sacrum & coccyx (see Pelvis)"
+        "العجز والعصعص",
+        "Sacrum & coccyx"
        ],
        "kids": [
         {
          "p": 1,
          "name": [
-          "انظر الحوض › العجز والعصعص",
-          "See Pelvis › Sacrum & coccyx"
+          "العجز AP محوري",
+          "AP axial sacrum (15° cephalad)"
          ],
-         "id": "see-pelvis-sacrum-coccyx"
+         "id": "ap-axial-sacrum-15-cephalad",
+         "ex": "sacrum-ap-axial"
+        },
+        {
+         "p": 1,
+         "name": [
+          "العصعص AP محوري",
+          "AP axial coccyx (10° caudad)"
+         ],
+         "id": "ap-axial-coccyx-10-caudad",
+         "ex": "coccyx-ap-axial"
+        },
+        {
+         "p": 1,
+         "name": [
+          "العجز والعصعص جانبي",
+          "Lateral sacrum/coccyx"
+         ],
+         "id": "lateral-sacrum-coccyx",
+         "ex": "sacrum-coccyx-lat"
         }
        ],
        "id": "sacrum-coccyx-see-pelvis"
