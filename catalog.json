@@ -698,7 +698,8 @@
           "المجرى الهوائي والنسيج قبل الفقري",
           "Airway and prevertebral tissue"
          ],
-         "id": "lateral-soft-tissue-neck"
+         "id": "lateral-soft-tissue-neck",
+         "ex": "neck-soft-lat"
         },
         {
          "p": 1,
@@ -710,7 +711,8 @@
           "القصبة الهوائية العلوية",
           "Upper trachea"
          ],
-         "id": "ap-soft-tissue-neck"
+         "id": "ap-soft-tissue-neck",
+         "ex": "neck-soft-ap"
         },
         {
          "p": 1,
@@ -722,7 +724,8 @@
           "الحنجرة أثناء إصدار الصوت",
           "Larynx during phonation"
          ],
-         "id": "larynx-lateral-phonation"
+         "id": "larynx-lateral-phonation",
+         "ex": "larynx-lat"
         },
         {
          "p": 1,
@@ -734,7 +737,8 @@
           "الحبال الصوتية والمزمار",
           "Vocal folds and glottis"
          ],
-         "id": "larynx-ap-phonation"
+         "id": "larynx-ap-phonation",
+         "ex": "larynx-ap"
         },
         {
          "p": 1,
@@ -746,7 +750,8 @@
           "القصبة والمدخل الصدري",
           "Trachea and thoracic inlet"
          ],
-         "id": "thoracic-inlet-lateral"
+         "id": "thoracic-inlet-lateral",
+         "ex": "thoracic-inlet-lat"
         },
         {
          "p": 1,
@@ -758,24 +763,118 @@
           "مثلاً شوكة سمك",
           "For example a fish bone"
          ],
-         "id": "foreign-body-lateral-neck"
+         "id": "foreign-body-lateral-neck",
+         "ex": "neck-fb-lat"
         }
        ],
        "id": "soft-tissue-neck"
       },
       {
        "name": [
-        "العمود العنقي (انظر العمود الفقري)",
-        "Cervical spine (see Spine)"
+        "العمود العنقي",
+        "Cervical spine"
        ],
        "kids": [
         {
          "p": 1,
          "name": [
-          "انظر العمود الفقري › العنقي",
-          "See Spine › Cervical"
+          "جانبي واقف",
+          "Lateral (erect)"
          ],
-         "id": "see-spine-cervical"
+         "d": [
+          "الانحناء والأقراص",
+          "Curvature and discs"
+         ],
+         "ex": "cervical-lat",
+         "id": "lateral-erect"
+        },
+        {
+         "p": 1,
+         "name": [
+          "AP محوري 15° رأسياً",
+          "AP axial 15° cephalad"
+         ],
+         "id": "ap-axial-15-cephalad",
+         "ex": "cervical-ap-axial"
+        },
+        {
+         "p": 1,
+         "name": [
+          "فم مفتوح (السن)",
+          "Open mouth (odontoid)"
+         ],
+         "d": [
+          "C1 وC2",
+          "C1 and C2"
+         ],
+         "id": "open-mouth-odontoid",
+         "ex": "cervical-open-mouth"
+        },
+        {
+         "p": 1,
+         "name": [
+          "فوكس (AP للسن)",
+          "Fuchs (AP dens)"
+         ],
+         "d": [
+          "ليس بالرضوض",
+          "Not for trauma"
+         ],
+         "id": "fuchs-ap-dens",
+         "ex": "cervical-fuchs"
+        },
+        {
+         "p": 1,
+         "name": [
+          "مائل RAO/LAO (الثقوب)",
+          "Oblique RAO/LAO (foramina)"
+         ],
+         "id": "oblique-rao-lao-foramina",
+         "ex": "cervical-oblique"
+        },
+        {
+         "p": 1,
+         "name": [
+          "جانبي بثني وبسط",
+          "Flexion & extension lateral"
+         ],
+         "d": [
+          "الاستقرار",
+          "Stability"
+         ],
+         "id": "flexion-extension-lateral",
+         "ex": "cervical-flex-ext"
+        },
+        {
+         "p": 1,
+         "name": [
+          "السباح (الرقبة والصدر)",
+          "Swimmer’s (cervicothoracic)"
+         ],
+         "d": [
+          "C7-T1",
+          "C7–T1"
+         ],
+         "id": "swimmer-s-cervicothoracic",
+         "ex": "cervical-swimmers"
+        },
+        {
+         "p": 1,
+         "name": [
+          "مقطع الأعمدة (المفاصل الوجهية)",
+          "Pillar view"
+         ],
+         "id": "pillar-view",
+         "ex": "cervical-pillar"
+        },
+        {
+         "p": 1,
+         "name": [
+          "جانبي أفقي (رضوض)",
+          "Cross-table lateral (trauma)"
+         ],
+         "id": "cross-table-lateral-trauma",
+         "ex": "cervical-cross-table"
         }
        ],
        "id": "cervical-spine-see-spine"
@@ -922,7 +1021,8 @@
           "مع التثبيت المناسب",
           "With suitable immobilisation"
          ],
-         "id": "paediatric-chest-ap-lateral"
+         "id": "paediatric-chest-ap-lateral",
+         "ex": "chest-paed"
         }
        ],
        "id": "chest-lungs-heart"
@@ -943,7 +1043,8 @@
           "فوق الحجاب، بالشهيق",
           "Above the diaphragm, on inspiration"
          ],
-         "id": "ap-pa-upper-ribs"
+         "id": "ap-pa-upper-ribs",
+         "ex": "ribs-upper"
         },
         {
          "p": 1,
@@ -955,7 +1056,8 @@
           "تحت الحجاب، بالزفير",
           "Below the diaphragm, on expiration"
          ],
-         "id": "ap-lower-ribs"
+         "id": "ap-lower-ribs",
+         "ex": "ribs-lower"
         },
         {
          "p": 1,
@@ -967,7 +1069,8 @@
           "الجانب المصاب",
           "Affected side"
          ],
-         "id": "oblique-ribs-rpo-lpo"
+         "id": "oblique-ribs-rpo-lpo",
+         "ex": "ribs-oblique"
         },
         {
          "p": 1,
@@ -979,7 +1082,8 @@
           "رفيق للكسور",
           "Companion view for fractures"
          ],
-         "id": "pa-chest-for-ribs"
+         "id": "pa-chest-for-ribs",
+         "ex": "ribs-chest-pa"
         }
        ],
        "id": "ribs"
@@ -1000,7 +1104,8 @@
           "القص فوق ظل القلب",
           "Sternum over the heart shadow"
          ],
-         "id": "pa-oblique-rao-sternum"
+         "id": "pa-oblique-rao-sternum",
+         "ex": "sternum-rao"
         },
         {
          "p": 1,
@@ -1012,7 +1117,8 @@
           "الكسور والانزياح",
           "Fractures and displacement"
          ],
-         "id": "lateral-sternum"
+         "id": "lateral-sternum",
+         "ex": "sternum-lat"
         }
        ],
        "id": "sternum"
@@ -1033,7 +1139,8 @@
           "المقارنة بين الجانبين",
           "Bilateral comparison"
          ],
-         "id": "pa-sc-joints"
+         "id": "pa-sc-joints",
+         "ex": "sc-pa"
         },
         {
          "p": 1,
@@ -1045,7 +1152,8 @@
           "المفصل بالجانب المائل",
           "Joint in oblique profile"
          ],
-         "id": "pa-oblique-sc-joints"
+         "id": "pa-oblique-sc-joints",
+         "ex": "sc-oblique"
         },
         {
          "p": 1,
@@ -1057,7 +1165,8 @@
           "الخلع القصي الترقوي",
           "SC dislocation"
          ],
-         "id": "serendipity-40-cephalad"
+         "id": "serendipity-40-cephalad",
+         "ex": "sc-serendipity"
         }
        ],
        "id": "sternoclavicular-joints"
@@ -3364,7 +3473,8 @@
           "AP محوري 15° رأسياً",
           "AP axial 15° cephalad"
          ],
-         "id": "ap-axial-15-cephalad"
+         "id": "ap-axial-15-cephalad",
+         "ex": "cervical-ap-axial"
         },
         {
          "p": 1,
@@ -3376,7 +3486,8 @@
           "C1 وC2",
           "C1 and C2"
          ],
-         "id": "open-mouth-odontoid"
+         "id": "open-mouth-odontoid",
+         "ex": "cervical-open-mouth"
         },
         {
          "p": 1,
@@ -3388,7 +3499,8 @@
           "ليس بالرضوض",
           "Not for trauma"
          ],
-         "id": "fuchs-ap-dens"
+         "id": "fuchs-ap-dens",
+         "ex": "cervical-fuchs"
         },
         {
          "p": 1,
@@ -3396,7 +3508,8 @@
           "مائل RAO/LAO (الثقوب)",
           "Oblique RAO/LAO (foramina)"
          ],
-         "id": "oblique-rao-lao-foramina"
+         "id": "oblique-rao-lao-foramina",
+         "ex": "cervical-oblique"
         },
         {
          "p": 1,
@@ -3408,7 +3521,8 @@
           "الاستقرار",
           "Stability"
          ],
-         "id": "flexion-extension-lateral"
+         "id": "flexion-extension-lateral",
+         "ex": "cervical-flex-ext"
         },
         {
          "p": 1,
@@ -3420,7 +3534,8 @@
           "C7-T1",
           "C7–T1"
          ],
-         "id": "swimmer-s-cervicothoracic"
+         "id": "swimmer-s-cervicothoracic",
+         "ex": "cervical-swimmers"
         },
         {
          "p": 1,
@@ -3428,7 +3543,8 @@
           "مقطع الأعمدة (المفاصل الوجهية)",
           "Pillar view"
          ],
-         "id": "pillar-view"
+         "id": "pillar-view",
+         "ex": "cervical-pillar"
         },
         {
          "p": 1,
@@ -3436,7 +3552,8 @@
           "جانبي أفقي (رضوض)",
           "Cross-table lateral (trauma)"
          ],
-         "id": "cross-table-lateral-trauma"
+         "id": "cross-table-lateral-trauma",
+         "ex": "cervical-cross-table"
         }
        ],
        "id": "cervical"
@@ -3975,7 +4092,8 @@
         "جانبي أفقي للعنقي",
         "Cross-table lateral C-spine"
        ],
-       "id": "cross-table-lateral-c-spine"
+       "id": "cross-table-lateral-c-spine",
+       "ex": "cervical-cross-table"
       },
       {
        "p": 1,
@@ -4219,7 +4337,8 @@
         "الرقبة جانبي",
         "Neck lateral"
        ],
-       "id": "neck-lateral"
+       "id": "neck-lateral",
+       "ex": "neck-fb-lat"
       }
      ],
      "id": "foreign-body-localisation"
