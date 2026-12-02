@@ -28,13 +28,34 @@ function loadLayer(k){if(LM[k])return LM[k];loadEl.style.display='block';
   patient.add(g.scene);if(k=='skeleton'){let s=0,n=0;meshes.forEach(m=>{if(m.userData.layer=='skeleton'&&/\.l$/.test(m.userData.nm)){const c=m.geometry.boundingBox.getCenter(V(0,0,0));s+=c.x;n++}});sL=s>=0?1:-1}
   loadEl.style.display='none';dirty=true;res()},null,()=>{loadEl.textContent='Load error';res()}));return LM[k]}
 const eng=n=>NAMES[n]?NAMES[n][0]:n.replace(/\.[a-z]$/,'');
+
+// ---- female body features (used by exams with female:true)
+let bSize='M';const BS={S:.8,M:1,L:1.25};let fem=null,femOn=false,skinH=null;
+function femShape(on){if(femOn===on)return;const sm=meshes.filter(m=>m.userData.layer=='skin'&&!m.userData.skip);if(!sm.length)return;
+ if(!skinH){const b=new THREE.Box3();sm.forEach(m=>b.union(m.geometry.boundingBox));skinH={y0:b.min.y,H:b.max.y-b.min.y}}
+ sm.forEach(m=>{const g=m.geometry,p=g.attributes.position;if(!m.userData.p0)m.userData.p0=p.array.slice();const a=m.userData.p0;
+  for(let i=0;i<p.count;i++){const x=a[i*3],y=a[i*3+1];let k=1;if(on){const t=(y-skinH.y0)/skinH.H,gh=Math.exp(-Math.pow((t-.52)/.06,2)),gw=Math.exp(-Math.pow((t-.62)/.05,2));k=1+.06*gh-.04*gw}
+   p.array[i*3]=x*k;p.array[i*3+1]=y;p.array[i*3+2]=a[i*3+2]}
+  p.needsUpdate=true;g.computeVertexNormals();g.computeBoundingBox()});femOn=on;dirty=true}
+function femBreasts(ex){if(fem){patient.remove(fem);fem.traverse(o=>{if(o.geometry)o.geometry.dispose()});fem=null}
+ if(!ex||(!ex.female&&!ex.mammo))return;const s=ex.female?(BS[bSize]||1):1,mam=!!ex.mammo,selSd=ex.limb?(limbSide=='L'?'l':'r'):null;fem=new THREE.Group();
+ const bm=new THREE.MeshStandardMaterial({color:0xe8a89a,transparent:true,opacity:.5,roughness:.6,depthWrite:false}),bs=new THREE.MeshStandardMaterial({color:0xffc98a,emissive:0xff9a3c,emissiveIntensity:.35,transparent:true,opacity:.75,roughness:.5,depthWrite:false}),nm=new THREE.MeshStandardMaterial({color:0xc9606f,transparent:true,opacity:.9,roughness:.6,depthWrite:false});
+ ['l','r'].forEach(sd=>{const mm=meshes.find(m=>m.userData.layer=='skin'&&new RegExp('^Mammary region\\.'+sd+'$').test(m.userData.nm));if(!mm)return;
+  const bb=mm.geometry.boundingBox,c=bb.getCenter(V(0,0,0)),zs=bb.max.z,sel=mam&&(!ex.limb||sd==selSd);if(!ex.female&&!sel)return;
+  const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,28),sel?bs:bm);let nip;
+  if(sel){const dB=beamDirBody(ex).normalize(),a=(ex.mammo.t||5)/200;let r=ex.female?Math.min(.09*s,Math.sqrt(.00026*s*s*s/a)):.045;let cx=c.x;if(!ex.limb){cx*=.75;r*=.8}
+   m.quaternion.setFromUnitVectors(V(0,0,1),dB);m.scale.set(r,r,a);m.position.set(cx,c.y,c.z);
+   const fr=V(0,0,1),nv=fr.clone().sub(dB.clone().multiplyScalar(fr.dot(dB)));if(nv.length()>.2){nv.normalize();nip=m.position.clone().add(nv.multiplyScalar(r*.96))}}
+  else{m.scale.set(.058*s,.06*s,.075*s);m.position.set(c.x,c.y,zs-.02);nip=V(c.x,c.y,zs-.02+.075*s*.98)}
+  fem.add(m);if(nip){const n=new THREE.Mesh(new THREE.SphereGeometry(.009,16,12),nm);n.position.copy(nip);fem.add(n)}});
+ patient.add(fem);dirty=true}
 function bodyMeshes(){return meshes.filter(m=>m.userData.layer!='skin'&&!m.userData.skip)}
 // poses
 function qFrom(h,f){const x=h.clone().cross(f).normalize(),m=new THREE.Matrix4().makeBasis(x,h,f);return new THREE.Quaternion().setFromRotationMatrix(m)}
 function poseQ(p){const up=V(0,1,0);
  if(p=='erect')return qFrom(up,V(0,0,1));if(p=='supine')return qFrom(V(0,0,-1),V(0,1,0));if(p=='prone')return qFrom(V(0,0,-1),V(0,-1,0));
  if(p=='lat-L')return qFrom(V(0,0,-1),V(sL,0,0));return qFrom(V(0,0,-1),V(-sL,0,0))}
-function structBox(rx,layer,sd){const re=new RegExp(rx),b=new THREE.Box3();let n=0;meshes.forEach(m=>{if(!m.userData.skip&&m.userData.layer!='skin'&&re.test(eng(m.userData.nm))&&(!sd||sideOK(m.userData.nm,sd))){b.union(m.geometry.boundingBox);n++}});return n?b:null}
+function structBox(rx,layer,sd,sk){const re=new RegExp(rx),b=new THREE.Box3();let n=0;meshes.forEach(m=>{if(!m.userData.skip&&(sk||m.userData.layer!='skin')&&re.test(eng(m.userData.nm))&&(!sd||sideOK(m.userData.nm,sd))){b.union(m.geometry.boundingBox);n++}});return n?b:null}
 // equipment
 let eq=null,eqMats=[],labels=[],t0=0,ctState=null,usState=null;
 function clearEq(){if(eq){world.remove(eq);eq.traverse(o=>{if(o.geometry)o.geometry.dispose()})}eq=null;eqMats=[];labels.forEach(l=>l.el.remove());labels=[];ctState=null;usState=null}
@@ -47,7 +68,7 @@ function table(g,tableTop,zc,len){const m=track(new THREE.MeshStandardMaterial({
  const p=new THREE.Mesh(new THREE.BoxGeometry(.3,tableTop-.05,.8),m);p.position.set(0,(tableTop-.05)/2,zc);g.add(p)}
 let cur=null,anim=null,state=null;
 async function showExam(ex){cur=ex;clearEq();document.getElementById('pick').classList.remove('on');
- for(const k of ex.layers)await loadLayer(k);await loadLayer('skin');
+ for(const k of ex.layers)await loadLayer(k);await loadLayer('skin');femShape(!!ex.female);femBreasts(ex);
  // focus materials
  const sd=ex.limb?limbSide:null;const res=ex.targets.map(t=>new RegExp(t));bodyMeshes().forEach(m=>{const hit=res.some(r=>r.test(eng(m.userData.nm)))&&(!sd||sideOK(m.userData.nm,sd));m.material=hit?mat.gold:(m.userData.layer=='skeleton'&&!hit&&ex.layers.length?mat.ghost:mat.ghost);m.userData.hit=hit});
  const ARMB=/^(Humerus|Radius|Ulna)$|carpal|^(Capitate|Hamate|Lunate|Pisiform|Scaphoid|Trapezium|Trapezoid|Triquetrum) bone$|phalanx of .* of hand/,ARMS=/arm$|elbow|forearm|wrist|cubital|bicipital|hand|^palm$|radial foveola|^nail plate$|^perionyx$|deltoid/i;
@@ -57,7 +78,7 @@ async function showExam(ex){cur=ex;clearEq();document.getElementById('pick').cla
  const q=poseQ(ex.pose);const from={q:patient.quaternion.clone(),p:patient.position.clone()};
  patient.quaternion.copy(q);patient.position.set(0,0,0);patient.updateMatrixWorld(true);
  const sk=new THREE.Box3();meshes.filter(m=>m.userData.layer=='skin'&&!m.userData.skip&&m.visible).forEach(m=>sk.union(new THREE.Box3().setFromObject(m)));
- const cb=structBox(ex.cr.s,0,sd)||structBox('Vertebra',0);const cl=cb.getCenter(V(0,0,0));if(ex.cr.at=='top')cl.y=cb.max.y+(ex.cr.dy||0);else if(ex.cr.at=='bottom')cl.y=cb.min.y+(ex.cr.dy||0);else cl.y+=(ex.cr.dy||0);if(!ex.limb&&!ex.keepX)cl.x=0;
+ const cb=structBox(ex.cr.s,0,sd,ex.cr.skin)||structBox('Vertebra',0);const cl=cb.getCenter(V(0,0,0));if(ex.cr.at=='top')cl.y=cb.max.y+(ex.cr.dy||0);else if(ex.cr.at=='bottom')cl.y=cb.min.y+(ex.cr.dy||0);else cl.y+=(ex.cr.dy||0);if(!ex.limb&&!ex.keepX)cl.x=0;
  let pos=V(0,0,0);const crW0=cl.clone().applyQuaternion(q);
  const erect=ex.pose=='erect';let tableTop=0;if(!erect){tableTop=.9;pos.y=tableTop-sk.min.y}
  pos.x=(ex.keepX&&!ex.limb)?0:-crW0.x;pos.z=-crW0.z;const crW=crW0.clone().add(pos);
@@ -66,7 +87,9 @@ async function showExam(ex){cur=ex;clearEq();document.getElementById('pick').cla
 }
 function fly(crW,ex,q,erect){let dirB=beamDirBody(ex);const dirW=dirB.clone().applyQuaternion(q);
  let s=V(0,0,0).crossVectors(dirW,V(0,1,0));if(s.length()<.2)s=V(1,0,0);s.normalize();const dist=(ex.type=='ct'||ex.type=='mri')?2.3:(ex.pose=='erect'?3.2:2.5);
- camAnim={t0:performance.now(),from:cam.position.clone(),ft:ctl.target.clone(),to:crW.clone().add(s.multiplyScalar(dist)).add(V(0,dist*.28,0)),tt:crW.clone()}}
+ let to=crW.clone().add(s.multiplyScalar(dist)).add(V(0,dist*.28,0));
+ if(ex.mammo){const sg=ex.limb?(limbSide=='L'?1:-1):0,fr=V(0,0,1).applyQuaternion(q),lt=V(sL*sg,0,0).applyQuaternion(q);to=crW.clone().add(fr.multiplyScalar(.95)).add(lt.multiplyScalar(.45)).add(V(0,.5,0))}
+ camAnim={t0:performance.now(),from:cam.position.clone(),ft:ctl.target.clone(),to:to,tt:crW.clone()}}
 let camAnim=null;
 let limbSide='R';
 function sideOK(nm,sd){if(/\.l$/.test(nm))return sd=='L';if(/\.r$/.test(nm))return sd=='R';return true}
@@ -85,14 +108,15 @@ function build(ex){clearEq();eq=new THREE.Group();world.add(eq);const q=state.q,
  // entry/exit
  const rc=new THREE.Raycaster(crW.clone().sub(dirW.clone().multiplyScalar(2)),dirW,0,5);
  const hits=rc.intersectObjects(meshes.filter(m=>m.userData.layer=='skin'&&!m.userData.skip&&m.visible&&(!ex.limb||sideOK(m.userData.nm,limbSide))),false);let entry,exit,approx=false;
- if(hits.length>=2){entry=hits[0].point.clone();exit=hits[hits.length-1].point.clone()}else{const bh=rc.intersectObjects(bodyMeshes().filter(m=>m.visible),false);if(bh.length>=2){entry=bh[0].point.clone().sub(dirW.clone().multiplyScalar(.04));exit=bh[bh.length-1].point.clone().add(dirW.clone().multiplyScalar(.04))}else{entry=crW.clone().sub(dirW.clone().multiplyScalar(.12));exit=crW.clone().add(dirW.clone().multiplyScalar(.12))}approx=true}
- const horiz=Math.abs(dirW.y)<.5;const D=exit.clone().add(dirW.clone().multiplyScalar(horiz?.03:.065)),T=D.clone().sub(dirW.clone().multiplyScalar(ex.sid));
+ if(ex.mammo){const hh=(ex.mammo.t||5)/200;entry=crW.clone().sub(dirW.clone().multiplyScalar(hh));exit=crW.clone().add(dirW.clone().multiplyScalar(hh))}else if(hits.length>=2){entry=hits[0].point.clone();exit=hits[hits.length-1].point.clone()}else{const bh=rc.intersectObjects(bodyMeshes().filter(m=>m.visible),false);if(bh.length>=2){entry=bh[0].point.clone().sub(dirW.clone().multiplyScalar(.04));exit=bh[bh.length-1].point.clone().add(dirW.clone().multiplyScalar(.04))}else{entry=crW.clone().sub(dirW.clone().multiplyScalar(.12));exit=crW.clone().add(dirW.clone().multiplyScalar(.12))}approx=true}
+ const horiz=Math.abs(dirW.y)<.5;const D=exit.clone().add(dirW.clone().multiplyScalar(ex.mammo?.012:(horiz?.03:.065))),T=D.clone().sub(dirW.clone().multiplyScalar(ex.sid));
  state.entry=entry;state.exit=exit;state.D=D;state.T=T;state.approx=approx;
- {const mid=T.clone().lerp(D,.5);let s2=V(0,0,0).crossVectors(dirW,headW);if(s2.length()<.2)s2=V(1,0,0);s2.normalize();let cd;if(Math.abs(s2.y)>.7){if(s2.y<0)s2.negate();cd=s2.clone().add(dirW.clone().multiplyScalar(-.35)).add(headW.clone().multiplyScalar(.5)).normalize()}else{cd=s2.clone().add(V(0,.2,0)).normalize()}const dist=ex.dist||Math.max(2,(ex.sid+.3)*1.85);camAnim={t0:performance.now(),from:cam.position.clone(),ft:ctl.target.clone(),to:mid.clone().add(cd.multiplyScalar(dist)),tt:mid.clone()}}
+ {if(ex.mammo){const sg=ex.limb?(limbSide=='L'?1:-1):0;camAnim={t0:performance.now(),from:cam.position.clone(),ft:ctl.target.clone(),to:crW.clone().add(V(sL*sg*.4,.4,.8)),tt:crW.clone().add(V(0,-.02,0))}}else{const mid=T.clone().lerp(D,.5);let s2=V(0,0,0).crossVectors(dirW,headW);if(s2.length()<.2)s2=V(1,0,0);s2.normalize();let cd;if(Math.abs(s2.y)>.7){if(s2.y<0)s2.negate();cd=s2.clone().add(dirW.clone().multiplyScalar(-.35)).add(headW.clone().multiplyScalar(.5)).normalize()}else{cd=s2.clone().add(V(0,.2,0)).normalize()}const dist=ex.dist||Math.max(2,(ex.sid+.3)*1.85);camAnim={t0:performance.now(),from:cam.position.clone(),ft:ctl.target.clone(),to:mid.clone().add(cd.multiplyScalar(dist)),tt:mid.clone()}}}
  let up=headW.clone().sub(dirW.clone().multiplyScalar(headW.dot(dirW)));if(up.length()<.1)up=V(1,0,0);up.normalize();const right=V(0,0,0).crossVectors(up,dirW).normalize();
  const [dw,dh,or]=ex.det;const w=or=='portrait'?dw:dh,h=or=='portrait'?dh:dw;
  // detector
- const dm=track(new THREE.MeshStandardMaterial({color:0x4c8dff,emissive:0x1c4bb5,emissiveIntensity:.6,roughness:.4,metalness:.2}),.95);const det=new THREE.Mesh(new THREE.BoxGeometry(w,h,.014),dm);det.position.copy(D);det.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right,up,dirW));eq.add(det);
+ const dm=track(new THREE.MeshStandardMaterial({color:0x4c8dff,emissive:0x1c4bb5,emissiveIntensity:.6,roughness:.4,metalness:.2}),(ex.mammo?.5:.95));const det=new THREE.Mesh(new THREE.BoxGeometry(w,h,.014),dm);det.position.copy(D);det.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right,up,dirW));eq.add(det);
+ if(ex.mammo){const pd=new THREE.Mesh(new THREE.BoxGeometry((ex.mammo.spot?0.07:w),(ex.mammo.spot?0.07:h),.006),track(new THREE.MeshStandardMaterial({color:0x9ad0ff,roughness:.2,metalness:.1}),.5));pd.position.copy(entry.clone().sub(dirW.clone().multiplyScalar(.004)));pd.quaternion.copy(det.quaternion);eq.add(pd);addLabel(entry.clone().add(right.clone().multiplyScalar(w/2+.04)).sub(dirW.clone().multiplyScalar(.02)),['لوح الضغط'+(ex.mammo.spot?' (صغير)':''),'Compression paddle'+(ex.mammo.spot?' (spot)':'')],'#9ad0ff');addLabel(entry.clone().sub(right.clone().multiplyScalar(w/2+.04)).sub(dirW.clone().multiplyScalar(.02)),['سماكة الثدي المضغوط ≈ '+(ex.mammo.t||5)+' سم','Compressed thickness ≈ '+(ex.mammo.t||5)+' cm'],'#9ad0ff')}
  if(horiz&&!ex.limb){const st=new THREE.Mesh(new THREE.BoxGeometry(w+.1,1.5,.05),track(new THREE.MeshStandardMaterial({color:0x1b3a73,roughness:.6}),.5));st.position.copy(D.clone().add(dirW.clone().multiplyScalar(.04)));st.position.y=.75+.0;st.quaternion.copy(det.quaternion);eq.add(st)}
  // tube
  const tg=new THREE.Group();tg.position.copy(T);tg.quaternion.setFromUnitVectors(V(0,-1,0),dirW);
@@ -238,8 +262,8 @@ qs.oninput=()=>{const v=qs.value.trim().toLowerCase();sr2.innerHTML='';if(v.leng
  sr2.innerHTML=R.map((x,i)=>'<button data-i="'+i+'">'+b(x.k.name[0],x.k.name[1])+'<small>'+(x.path.length?x.path.map(id=>{const nn=nd(x.path.slice(0,x.path.indexOf(id)+1));return bi(nn.name)}).join(' › '):'')+'</small></button>').join('');
  sr2.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{const x=R[+bt.dataset.i];qs.value='';sr2.innerHTML='';if(x.k.p){path=x.path;renderList();goProj(x.k)}else{path=x.path.concat(x.k.id);renderList();if(path.length==2&&(path[0]=='x-ray'||path[0]=='ultrasound-echo'))showRegion(path[1])}})};
 const BM2={SI:['من الأعلى إلى الأسفل (عمودي)','Superior to inferior (vertical)'],IS:['من الأسفل إلى الأعلى','Inferior to superior'],LM:['من الجهة الوحشية إلى الإنسية','Lateral to medial'],ML:['من الجهة الإنسية إلى الوحشية','Medial to lateral']};
-function beamTxt(ex){const base=BM[ex.beam]||BM2[ex.beam]||[ex.beam,ex.beam];let ar=base[0],en=base[1];
- if(ex.rot){ar+=' · زاوية جانبية '+ex.rot+'°';en+=' · '+ex.rot+'° side angle'}
+function beamTxt(ex){if(ex.bt)return ex.bt;const base=BM[ex.beam]||BM2[ex.beam]||[ex.beam,ex.beam];let ar=base[0],en=base[1];
+ if(ex.rot){ar+=' · زاوية جانبية '+Math.abs(ex.rot)+'°';en+=' · '+Math.abs(ex.rot)+'° side angle'}
  if(ex.tilt){ar+=' · زاوية '+Math.abs(ex.tilt)+'° '+(ex.tilt<0?'ذيلياً':'رأسياً');en+=' · '+Math.abs(ex.tilt)+'° '+(ex.tilt<0?'caudal':'cephalad')}
  if(ex.tiltF){ar+=' · ميل '+Math.abs(ex.tiltF)+'° '+(ex.tiltF<0?'نحو الخلف':'نحو الأمام');en+=' · '+Math.abs(ex.tiltF)+'° '+(ex.tiltF<0?'posterior':'anterior')+' tilt'}
  return [ar,en]}
@@ -249,14 +273,15 @@ function sec(t,body){return '<div class="sec"><h5>'+b(t[0],t[1])+'</h5>'+body+'<
 function ul(a){return '<ul>'+a.map(x=>'<li>'+b(x[0],x[1])+'</li>').join('')+'</ul>'}
 function renderDetail(ex){const d=document.getElementById('detail');const ct=ex.type=='ct',mr=ex.type=='mri',us=ex.type=='us';
  const rows=us?[[['الوضعية','Position'],PS[ex.pose]],[['المسبار','Probe'],ex.exp.probe],[['التردد','Frequency'],ex.exp.mhz],[['العمق','Depth'],ex.exp.depth],[['التحضير','Preparation'],ex.prep]]:mr?[[['الوضعية','Position'],PS[ex.pose]],[['المبدأ','Principle'],['مجال مغناطيسي + موجات راديو (دون إشعاع)','Magnetic field + radio waves (no radiation)']],[['زمن الفحص','Scan time'],ex.exp.grid],[['الملف','Coil'],ex.exp.mas]]:[[['الوضعية','Position'],PS[ex.pose]],[['اتجاه الشعاع','Beam'],ct?['دوّار 360°','Rotating 360°']:beamTxt(ex)],[['المسافة SID','SID'],ct?['حسب الجهاز','Per scanner']:[Math.round(ex.sid*100)+' سم',Math.round(ex.sid*100)+' cm']],[['الكاسيت','Detector'],ct?['—','—']:[Math.round(ex.det[0]*100)+'×'+Math.round(ex.det[1]*100)+' سم',Math.round(ex.det[0]*100)+'×'+Math.round(ex.det[1]*100)+' cm']]];
- d.innerHTML=(ex.limb?'<div class="sidesw"><span>'+b('الجهة','Side')+':</span><button data-s="R" class="'+(limbSide=='R'?'on':'')+'">'+b('يمين','Right')+'</button><button data-s="L" class="'+(limbSide=='L'?'on':'')+'">'+b('يسار','Left')+'</button></div>':'')+'<h4>'+b(ex.name[0],ex.name[1])+'</h4><table class="kv">'+rows.map(r=>'<tr><th>'+b(r[0][0],r[0][1])+'</th><td>'+b(r[1][0],r[1][1])+'</td></tr>').join('')+'</table>'
+ if(ex.exp&&ex.exp.arm)rows.push([['زاوية الذراع (C-arm)','C-arm angle'],ex.exp.arm]);if(ex.exp&&ex.exp.comp)rows.push([['الضغط','Compression'],ex.exp.comp]);if(ex.exp&&ex.exp.tf)rows.push([['الهدف / الفلتر','Target / filter'],ex.exp.tf]);
+ d.innerHTML=(ex.female?'<div class="sidesw bsw"><span>'+b('حجم الثدي','Breast size')+':</span>'+['S','M','L'].map(k=>'<button data-b="'+k+'" class="'+(bSize==k?'on':'')+'">'+b({S:'صغير',M:'متوسط',L:'كبير'}[k],{S:'Small',M:'Medium',L:'Large'}[k])+'</button>').join('')+'</div>':'')+(ex.limb?'<div class="sidesw"><span>'+b('الجهة','Side')+':</span><button data-s="R" class="'+(limbSide=='R'?'on':'')+'">'+b('يمين','Right')+'</button><button data-s="L" class="'+(limbSide=='L'?'on':'')+'">'+b('يسار','Left')+'</button></div>':'')+'<h4>'+b(ex.name[0],ex.name[1])+'</h4><table class="kv">'+rows.map(r=>'<tr><th>'+b(r[0][0],r[0][1])+'</th><td>'+b(r[1][0],r[1][1])+'</td></tr>').join('')+'</table>'
  +sec(['خطوات التصوير','Imaging steps'],'<ol>'+ex.steps.map(x=>'<li>'+b(x[0],x[1])+'</li>').join('')+'</ol>')+sec(us?['النافذة الصوتية ومسار الحزمة','Acoustic window and beam path']:mr?['المجال والتعرض','Field and exposure']:['مسار الشعاع: الدخول والخروج','Beam path: entry and exit'],'<p>'+b(ex.inout[0],ex.inout[1])+'</p>')
  +(us?sec(['إعدادات الجهاز (إرشادية)','Machine settings (indicative)'],'<table class="kv"><tr><th>'+b('البرنامج المسبق','Preset')+'</th><td>'+b(ex.exp.preset[0],ex.exp.preset[1])+'</td></tr><tr><th>'+b('الدوبلر','Doppler')+'</th><td>'+b(ex.exp.doppler[0],ex.exp.doppler[1])+'</td></tr></table><p>'+b('القيم تقريبية وتختلف حسب الجهاز والمسبار وحجم المريض. اتبع بروتوكول قسمك.','Values are approximate and vary with the machine, probe and patient size. Follow your department protocol.')+'</p>'):mr?sec(['معايير البروتوكول (إرشادية)','Protocol parameters (indicative)'],'<table class="kv"><tr><th>'+b('شدة المجال','Field strength')+'</th><td>'+b(ex.exp.kv[0],ex.exp.kv[1])+'</td></tr><tr><th>'+b('التسلسلات','Sequences')+'</th><td>'+b(ex.exp.ex[0],ex.exp.ex[1])+'</td></tr><tr><th>'+b('الصبغة','Contrast')+'</th><td>'+b(ex.exp.aec[0],ex.exp.aec[1])+'</td></tr></table><p>'+b('القيم تقريبية وتختلف حسب الجهاز والشركة المصنّعة. اتبع بروتوكول قسمك.','Values are approximate and vary with scanner and vendor. Follow your department protocol.')+'</p>'):sec(['معايير التعريض (إرشادية)','Exposure factors (indicative)'],'<table class="kv"><tr><th>kVp</th><td>'+b(ex.exp.kv[0],ex.exp.kv[1])+'</td></tr><tr><th>mAs / mA</th><td>'+b(ex.exp.mas[0],ex.exp.mas[1])+'</td></tr><tr><th>'+b('مثال','Example')+'</th><td>'+b(ex.exp.ex[0],ex.exp.ex[1])+'</td></tr><tr><th>'+b('الشبكة / AEC','Grid / AEC')+'</th><td>'+b(ex.exp.grid[0]+' · '+ex.exp.aec[0],ex.exp.grid[1]+' · '+ex.exp.aec[1])+'</td></tr></table><p>'+b('القيم تقريبية وتختلف حسب الجهاز والمريض وحجمه. اتبع بروتوكول قسمك ومستويات الجرعة المرجعية المحلية.','Values are approximate and vary with the equipment and patient size. Follow your department protocol and local reference dose levels.')+'</p>'))
  +sec(['الاستطباب','Indications'],'<p>'+b(ex.ind[0],ex.ind[1])+'</p>')+sec(['وضعية المريض','Patient position'],'<p>'+b(ex.pos[0],ex.pos[1])+'</p>')+sec(us?['وضع المسبار وطريقة المسح','Probe placement and technique']:mr?['التمركز','Centring']:['الشعاع المركزي','Central ray'],'<p>'+b(ex.crt[0],ex.crt[1])+'</p>')+sec(['التنفس','Breathing'],'<p>'+b(ex.br[0],ex.br[1])+'</p>')
  +(us&&ex.norm?sec(['المظهر الطبيعي والقياسات','Normal appearance and measurements'],ul(ex.norm)):'')+sec(us?['معايير الصورة الجيدة','Good image criteria']:['معايير قبول الصورة','Image acceptance criteria'],ul(ex.crit))+sec(us?['الأخطاء والمظاهر الكاذبة (Artifacts)','Common errors and artifacts']:['الأخطاء الشائعة','Common errors'],ul(ex.err))+sec(['نصائح','Tips'],'<p>'+b(ex.tips[0],ex.tips[1])+(ex.hideArms?' '+b('(الذراعان مخفيتان لوضوح المسار، وعادةً ترفعان عن مجال الشعاع.)','(Arms are hidden for clarity; they are normally raised out of the beam.)'):'')+'</p>')}
-document.getElementById('detail').addEventListener('click',e=>{const bt=e.target.closest('.sidesw button');if(bt&&cur&&cur.limb){limbSide=bt.dataset.s;chooseExam(cur.id)}});
+document.getElementById('detail').addEventListener('click',e=>{const bb=e.target.closest('.bsw button');if(bb&&cur){bSize=bb.dataset.b;chooseExam(cur.id);return}const bt=e.target.closest('.sidesw:not(.bsw) button');if(bt&&cur&&cur.limb){limbSide=bt.dataset.s;chooseExam(cur.id)}});
 async function chooseExam(id){const ex=EXAMS.find(x=>x.id==id);if(!ex)return;cur=ex;renderList();renderDetail(ex);await showExam(ex)}
-function resetScene(){clearEq();cur=null;meshes.forEach(m=>{if(!m.userData.skip)m.visible=true});renderList();document.getElementById('detail').innerHTML='';bodyMeshes().forEach(m=>{m.material=m.userData.base;m.visible=true});anim={t0:performance.now(),dur:900,from:{q:patient.quaternion.clone(),p:patient.position.clone()},to:{q:new THREE.Quaternion(),p:V(0,0,0)},done:false,ex:null};camAnim={t0:performance.now(),from:cam.position.clone(),ft:ctl.target.clone(),to:V(2.6,1.2,2.4),tt:V(0,.9,0)}}
+function resetScene(){clearEq();cur=null;femShape(false);femBreasts(null);meshes.forEach(m=>{if(!m.userData.skip)m.visible=true});renderList();document.getElementById('detail').innerHTML='';bodyMeshes().forEach(m=>{m.material=m.userData.base;m.visible=true});anim={t0:performance.now(),dur:900,from:{q:patient.quaternion.clone(),p:patient.position.clone()},to:{q:new THREE.Quaternion(),p:V(0,0,0)},done:false,ex:null};camAnim={t0:performance.now(),from:cam.position.clone(),ft:ctl.target.clone(),to:V(2.6,1.2,2.4),tt:V(0,.9,0)}}
 document.getElementById('reset').onclick=resetScene;
 // loop
 const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
@@ -267,7 +292,7 @@ function frame(t){requestAnimationFrame(frame);
  updCT(t);updUS(t);const mv=ctl.update(),cont=mv||dirty||ctState||usState||camAnim||(anim&&!anim.done)||fd;if(!cont)return;dirty=false;window.__renders++;R.render(scene,cam);
  const w=stage.clientWidth,h=stage.clientHeight;labels.forEach(l=>{const p=l.pos.clone().project(cam);const vis=p.z<1&&Math.abs(p.x)<1.1&&Math.abs(p.y)<1.1;l.el.style.display=vis?'block':'none';l.el.style.left=((p.x+1)/2*w)+'px';l.el.style.top=((1-p.y)/2*h)+'px'})}
 requestAnimationFrame(frame);
-Promise.all([fetch('names.json').then(r=>r.json()),fetch('exams.json?v=10').then(r=>r.json()),fetch('catalog.json?v=10').then(r=>r.json())]).then(([n,e,c])=>{NAMES=n;EXAMS=e;CAT=c;IDX=[];indexCat(CAT,[]);renderList();loadLayer('skeleton').then(()=>loadLayer('skin'))});
+Promise.all([fetch('names.json').then(r=>r.json()),fetch('exams.json?v=14').then(r=>r.json()),fetch('catalog.json?v=14').then(r=>r.json())]).then(([n,e,c])=>{NAMES=n;EXAMS=e;CAT=c;IDX=[];indexCat(CAT,[]);renderList();loadLayer('skeleton').then(()=>loadLayer('skin'))});
 new MutationObserver(()=>{renderList()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
 const touchy=matchMedia('(pointer:coarse)').matches,lk=document.getElementById('lock');
