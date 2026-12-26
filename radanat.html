@@ -77,7 +77,7 @@ const it=list[usIdx];
 const lbl=US_N[usRegion]?US_N[usRegion]:[usRegion,usRegion,''];
 img.src=it.file;img.alt=lbl[0];
 slider.value=usIdx;
-note.textContent=t('الصورة ','Image ')+(usIdx+1)+' / '+list.length+' · '+(it.credit||'')+' · '+(it.license||'')+' · Wikimedia Commons';
+note.textContent=(it.warn?it.warn+' — ':'')+t('الصورة ','Image ')+(usIdx+1)+' / '+list.length+' · '+(it.credit||'')+' · '+(it.license||'')+' · Wikimedia Commons';
 info.innerHTML=usShowName?'<h3>'+lbl[0]+'</h3><bdi>'+lbl[1]+'</bdi>'+(lbl[2]?'<br><i><bdi>'+lbl[2]+'</bdi></i>':''):t('اضغط على الصورة ليظهر اسم العضو.','Tap the image to see the organ name.');
 };
 slider.oninput=()=>{usIdx=+slider.value;paint()};
