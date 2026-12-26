@@ -9,24 +9,6 @@
   "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_image_of_spleen_110315151544_1516020.jpg"
  },
  {
-  "file": "us/candidates/spleen-2.jpg",
-  "type": "image",
-  "region": "spleen",
-  "title": "File:Ultrasound image of spleen 110331090147 0903190.jpg",
-  "credit": "Nevit Dilmen (talk)",
-  "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_image_of_spleen_110331090147_0903190.jpg"
- },
- {
-  "file": "us/candidates/spleen-3.jpg",
-  "type": "image",
-  "region": "spleen",
-  "title": "File:Ultrasound image of spleen 110304135913 1406380.jpg",
-  "credit": "Nevit Dilmen (talk)",
-  "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_image_of_spleen_110304135913_1406380.jpg"
- },
- {
   "file": "us/candidates/spleen-4.jpg",
   "type": "image",
   "region": "spleen",
@@ -54,24 +36,6 @@
   "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_image_of_spleen_110302114841_1152220.jpg"
  },
  {
-  "file": "us/candidates/ovary-1.jpg",
-  "type": "image",
-  "region": "ovary",
-  "title": "File:Ultrasound scans and 3D rendering of polycystic ovaries.png",
-  "credit": "Stefano Di Michele , Anna Maria Fulghesu, Elena Pittui, Martina Cordella, Gilda Sicilia, Giuseppina Mandurino, Maurizio Nicola D’Alterio, Salvatore Giovanni Vitale and Stefano Angioni",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_scans_and_3D_rendering_of_polycystic_ovaries.png"
- },
- {
-  "file": "us/candidates/ovary-2.jpg",
-  "type": "image",
-  "region": "ovary",
-  "title": "File:Ultrasound image 110302135800 1402570.jpg",
-  "credit": "Nevit Dilmen (talk)",
-  "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_image_110302135800_1402570.jpg"
- },
- {
   "file": "us/candidates/ovary-3.jpg",
   "type": "image",
   "region": "ovary",
@@ -79,24 +43,6 @@
   "credit": "Nevit Dilmen (talk)",
   "license": "CC BY-SA 3.0",
   "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_image_110304115639_1200050.jpg"
- },
- {
-  "file": "us/candidates/ovary-4.jpg",
-  "type": "image",
-  "region": "ovary",
-  "title": "File:Ultrasound image 110303090311 0907210.jpg",
-  "credit": "Nevit Dilmen (talk)",
-  "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_image_110303090311_0907210.jpg"
- },
- {
-  "file": "us/candidates/ovary-5.jpg",
-  "type": "image",
-  "region": "ovary",
-  "title": "File:Ultrasound image 110303090311 0909020.jpg",
-  "credit": "Nevit Dilmen (talk)",
-  "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_image_110303090311_0909020.jpg"
  },
  {
   "file": "us/candidates/ovary-6.jpg",
@@ -133,5 +79,167 @@
   "credit": "The original uploader was Drickey at English Wikipedia.",
   "license": "CC BY-SA 2.5",
   "url": "https://commons.wikimedia.org/wiki/File:ColourDopplerA.jpg"
+ },
+ {
+  "file": "us/candidates/liver-2.jpg",
+  "type": "image",
+  "region": "liver",
+  "title": "File:Ultrasonography of a normal liver.jpg",
+  "credit": "Mikael Häggström",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_a_normal_liver.jpg"
+ },
+ {
+  "file": "us/candidates/liver-3.jpg",
+  "type": "image",
+  "region": "liver",
+  "title": "File:Liver measurements on ultrasonography.jpg",
+  "credit": "Mikael Häggström",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Liver_measurements_on_ultrasonography.jpg"
+ },
+ {
+  "file": "us/candidates/liver-5.jpg",
+  "type": "image",
+  "region": "liver",
+  "title": "File:Abdominal Ultrasound Full Exam 04.jpg",
+  "credit": "Ptrump16",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Abdominal_Ultrasound_Full_Exam_04.jpg"
+ },
+ {
+  "file": "us/candidates/liver-6.jpg",
+  "type": "image",
+  "region": "liver",
+  "title": "File:Abdominal Ultrasound Full Exam 25.jpg",
+  "credit": "Ptrump16",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Abdominal_Ultrasound_Full_Exam_25.jpg"
+ },
+ {
+  "file": "us/candidates/pancreas-2.jpg",
+  "type": "image",
+  "region": "pancreas",
+  "title": "File:Pancreas ultrasound doppler.jpg",
+  "credit": "Ptrump16",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pancreas_ultrasound_doppler.jpg"
+ },
+ {
+  "file": "us/candidates/pancreas-3.jpg",
+  "type": "image",
+  "region": "pancreas",
+  "title": "File:Pancreas ultrasound normal.jpg",
+  "credit": "Ptrump16",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pancreas_ultrasound_normal.jpg"
+ },
+ {
+  "file": "us/candidates/pancreas-4.jpg",
+  "type": "image",
+  "region": "pancreas",
+  "title": "File:Pancreas ultrasound.jpg",
+  "credit": "Ptrump16",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pancreas_ultrasound.jpg"
+ },
+ {
+  "file": "us/candidates/heart-1.jpg",
+  "type": "image",
+  "region": "heart",
+  "title": "File:Echocardiogram 4chambers.jpg",
+  "credit": "",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Echocardiogram_4chambers.jpg"
+ },
+ {
+  "file": "us/candidates/heart-4.jpg",
+  "type": "image",
+  "region": "heart",
+  "title": "File:Apikal4D.gif",
+  "credit": "Kjetil Lenes",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Apikal4D.gif"
+ },
+ {
+  "file": "us/candidates/kidney-1.jpg",
+  "type": "image",
+  "region": "kidney",
+  "title": "File:Kidney ultrasound 110315132820 1329070.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Kidney_ultrasound_110315132820_1329070.jpg"
+ },
+ {
+  "file": "us/candidates/kidney-2.jpg",
+  "type": "image",
+  "region": "kidney",
+  "title": "File:Right kidney seen on abdominal ultrasound.jpg",
+  "credit": "Ptrump16",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Right_kidney_seen_on_abdominal_ultrasound.jpg"
+ },
+ {
+  "file": "us/candidates/kidney-6.jpg",
+  "type": "image",
+  "region": "kidney",
+  "title": "File:Normal adult kidney.jpg",
+  "credit": "Kristoffer Lindskov Hansen, Michael Bachmann Nielsen and Caroline Ewertsen",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Normal_adult_kidney.jpg"
+ },
+ {
+  "file": "us/candidates/aorta-1.jpg",
+  "type": "image",
+  "region": "aorta",
+  "title": "File:Abdominal aorta ultrasound.jpg",
+  "credit": "Ptrump16",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Abdominal_aorta_ultrasound.jpg"
+ },
+ {
+  "file": "us/candidates/aorta-2.jpg",
+  "type": "image",
+  "region": "aorta",
+  "title": "File:Aorta ultrasound ND 110317193740 2000260.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Aorta_ultrasound_ND_110317193740_2000260.jpg"
+ },
+ {
+  "file": "us/candidates/gallbladder-1.jpg",
+  "type": "image",
+  "region": "gallbladder",
+  "title": "File:Gallbladder and common bile duct ultrasound.jpg",
+  "credit": "Ptrump16",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gallbladder_and_common_bile_duct_ultrasound.jpg"
+ },
+ {
+  "file": "us/candidates/gallbladder-2.jpg",
+  "type": "image",
+  "region": "gallbladder",
+  "title": "File:Ultrasound image of gallbladder 110314135208 1359010.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_image_of_gallbladder_110314135208_1359010.jpg"
+ },
+ {
+  "file": "us/candidates/gallbladder-4.jpg",
+  "type": "image",
+  "region": "gallbladder",
+  "title": "File:Ultrasound image of gallbladder 110328125514 1257400.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_image_of_gallbladder_110328125514_1257400.jpg"
+ },
+ {
+  "file": "us/candidates/gallbladder-6.jpg",
+  "type": "image",
+  "region": "gallbladder",
+  "title": "File:Ultrasound image of gallbladder 110317104328 1047090.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_image_of_gallbladder_110317104328_1047090.jpg"
  }
 ]
