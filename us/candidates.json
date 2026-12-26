@@ -241,5 +241,235 @@
   "credit": "Nevit Dilmen (talk)",
   "license": "CC BY-SA 3.0",
   "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_image_of_gallbladder_110317104328_1047090.jpg"
+ },
+ {
+  "file": "us/candidates/testis-1.jpg",
+  "type": "image",
+  "region": "testis",
+  "title": "File:Left testicular seminoma, with right testicle, ultrasound image.jpg",
+  "credit": "Jmarchn",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Left_testicular_seminoma,_with_right_testicle,_ultrasound_image.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/testis-2.jpg",
+  "type": "image",
+  "region": "testis",
+  "title": "File:Undescended testicle Cryptorchidism 0530162434000 8M.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Undescended_testicle_Cryptorchidism_0530162434000_8M.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/testis-3.jpg",
+  "type": "image",
+  "region": "testis",
+  "title": "File:Undescended testicle Cryptorchidism 0530162446453 8M.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Undescended_testicle_Cryptorchidism_0530162446453_8M.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/testis-4.jpg",
+  "type": "image",
+  "region": "testis",
+  "title": "File:Ultrasound Scan ND 0118093937 0947460.png",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_Scan_ND_0118093937_0947460.png",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/testis-5.jpg",
+  "type": "image",
+  "region": "testis",
+  "title": "File:Ultrasound showing right testis calcification.jpg",
+  "credit": "Cerevisae",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_showing_right_testis_calcification.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/testis-6.jpg",
+  "type": "image",
+  "region": "testis",
+  "title": "File:Ultrasound showing left testis calcification.jpg",
+  "credit": "Cerevisae",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_showing_left_testis_calcification.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/prostate-1.jpg",
+  "type": "image",
+  "region": "prostate",
+  "title": "File:Ultrasound image.jpg",
+  "credit": "Frankie Fouganthin",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_image.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/prostate-2.jpg",
+  "type": "image",
+  "region": "prostate",
+  "title": "File:Prostate-with-histology-01.gif",
+  "credit": "Andreaslorenzcommon",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Prostate-with-histology-01.gif",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/prostate-3.jpg",
+  "type": "image",
+  "region": "prostate",
+  "title": "File:Prostatic utricle cyst.jpg",
+  "credit": "Cerevisae",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Prostatic_utricle_cyst.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/prostate-4.jpg",
+  "type": "image",
+  "region": "prostate",
+  "title": "File:Prostatic Stones - A1.jpg",
+  "credit": "Arthurfragoso",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Prostatic_Stones_-_A1.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/prostate-5.jpg",
+  "type": "image",
+  "region": "prostate",
+  "title": "File:Prostatic Stones - A2.jpg",
+  "credit": "Arthurfragoso",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Prostatic_Stones_-_A2.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/prostate-6.jpg",
+  "type": "image",
+  "region": "prostate",
+  "title": "File:Ultrasound Scan ND 0124104758 1053390.png",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_Scan_ND_0124104758_1053390.png",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/lung-1.jpg",
+  "type": "image",
+  "region": "lung",
+  "title": "File:B lines on a lung ultrasound of a patient with fibrosis.jpg",
+  "credit": "Tinss",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:B_lines_on_a_lung_ultrasound_of_a_patient_with_fibrosis.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/lung-2.jpg",
+  "type": "image",
+  "region": "lung",
+  "title": "File:Ultrasound wet lung 110303143856 1451430.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_wet_lung_110303143856_1451430.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/lung-3.jpg",
+  "type": "image",
+  "region": "lung",
+  "title": "File:Ultrasound wet lung 110303143856 1451120.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_wet_lung_110303143856_1451120.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/lung-4.jpg",
+  "type": "image",
+  "region": "lung",
+  "title": "File:Ultrasound wet lung 110303143856 1451050.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_wet_lung_110303143856_1451050.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/lung-5.jpg",
+  "type": "image",
+  "region": "lung",
+  "title": "File:Ultrasound wet lung 110303143856 1451580.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_wet_lung_110303143856_1451580.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/lung-6.jpg",
+  "type": "image",
+  "region": "lung",
+  "title": "File:Ultrasound wet lung 110303143856 1451320.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_wet_lung_110303143856_1451320.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/thyroid-1.jpg",
+  "type": "image",
+  "region": "thyroid",
+  "title": "File:CT and ultrasonography of residual normal thyroid tissue after thyroidectomy.jpg",
+  "credit": "Mnahi Bin Saeedan, Ibtisam Musallam Aljohani, Ayman Omar Khushaim, Salwa Qasim Bukhari, and Salahudin Tayeb Elnaas",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:CT_and_ultrasonography_of_residual_normal_thyroid_tissue_after_thyroidectomy.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/breast-3.jpg",
+  "type": "image",
+  "region": "breast",
+  "title": "File:Breast ultrasound 10304133827 1344200.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Breast_ultrasound_10304133827_1344200.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/breast-4.jpg",
+  "type": "image",
+  "region": "breast",
+  "title": "File:Breast ultrasound 110314090327 0905320.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Breast_ultrasound_110314090327_0905320.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/breast-5.jpg",
+  "type": "image",
+  "region": "breast",
+  "title": "File:Breast ultrasound 10304133827 1343300.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Breast_ultrasound_10304133827_1343300.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
+ },
+ {
+  "file": "us/candidates/breast-6.jpg",
+  "type": "image",
+  "region": "breast",
+  "title": "File:Breast ultrasound 110318115405 1200580.jpg",
+  "credit": "Nevit Dilmen (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Breast_ultrasound_110318115405_1200580.jpg",
+  "warn": "⚠️ ليست مرجعاً طبيعياً (حالة مرضية أو غير مؤكدة) / Not a normal reference"
  }
 ]
